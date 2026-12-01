@@ -23,116 +23,132 @@
 <div id="contenido">
 
 <h2>Quitar Vidas al Enemigo Tonto y Listo</h2>
+&nbsp;
 <h3>Script Enemigo.cs</h3>
 <p class="texto">
 Necesitamos crear unas variables:
-<br>
+&nbsp; 
 - danyoAlEnemigo la ponemos protected int para poder usarla en el EnemigoMovil.cs y la ponemos SerializeField para poderla inicializar en el Editor de cada Prefab de cada Enemigo.
-<br>
+&nbsp; 
 - vidaEnemigo será public float para poder inicializarlas en el Editor de cada Prefab de cada Enemigo. El EListo tendrá más vidas que el ETonto.
-<br>
+&nbsp; 
 - maxVidaEnemigo es la maxima vida que tiene el Enemigo y la ponemos protected float para poder acceder desde los scripts EnemigoListo.cs y EnemigoTonto.cs.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-71.png" width="80%" alt=""></p>
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-71.png" width="80%" alt=""></p>
+&nbsp; 
 
 <h3>Script EnemigoListo.cs</h3>
 <p class="texto">
 Recogemos en el Start() su variable maxVidaEnemigo las vidas del EnemigoListo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-72.png" width="80%" alt=""></p>
-	
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-72.png" width="80%" alt=""></p>
+&nbsp;
+ 
 <h3>Script EnemigoTonto.cs</h3>
 <p class="texto">
 Recogemos en el Start() su variable maxVidaEnemigo las vidas del EnemigoTonto.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-73.png" width="80%" alt=""></p>
-	
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-73.png" width="80%" alt=""></p>
+&nbsp; 
 	
 <h3>Script Enemigo.cs</h3>
 <p class="texto">
 Nuevo Método RecibirDanyo(). Lo llamaremos desde OnCollisionEnter del EnemigoMovil.cs. Le pasamos dos parámetros:
-<br>
+&nbsp; 
 - tipoEnemigo de tipo string será el tag que tenga el enemigo para saber de que tipo es Listo, Tonto.....
-<br>
+&nbsp; 
 - danyo es de tipo int y es el danyo que le hace el Player al Enemigo.
-<br>
+&nbsp; 
 Haremos lo siguiente:
-<br>
+&nbsp; 
 - Quitamos a la vidaEnemigo el danyo que le hace el Player.
-<br>
+&nbsp; 
 - Y si nos quedamos sin vida destruimos el Enemigo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-74.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-75.png" width="80%" alt=""></p>
-
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-74.png" width="80%" alt=""></p>
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-75.png" width="80%" alt=""></p>
+&nbsp; 
 
 	
 <h3>Script EnemigoMovil.cs</h3>
 <p class="texto">
 Añadir la llamada del Método RecibirDanyo() dentro del OnCollisionEnter() con los parámetros de con quien está colisionando con su tag y el daño que le hace el Player al Enemigo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-76.png" width="80%" alt=""></p>
-
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-76.png" width="80%" alt=""></p>
+&nbsp; 
 
 <h3>Script BarraVida.cs</h3>
 <p class="texto">
 Este Script lo pondremos en la BarraVida de cada Prefab ETonto y EListo.
-<br>
+&nbsp; 
 Una vez quitado las vidas de los Enemigos tendrémos que hacer que se refleje en la barra de vida que pusimos anteriormente.	Asi que creamos un nuevo Script BarraVida.cs.
-<br>
+&nbsp; 
 Variables:
-<br>
+&nbsp; 
 - Slider slider.
-<br>
+&nbsp; 
 - Camera camara. Para que el slider siempre este mirando hacia la cámara aunque el enemigo este avanzado en otra dirección.
-<br>
-- GameObject player que será SerializeField para que podamos arrastrar el Prefab desde el Editor.
-<br>
-Método Awake():
-<br>
+&nbsp; 
+- GameObject player que será SerializeField para que podamos arrastrar el Prefab Player desde el Editor.
+&nbsp; 
+Método Awake:
+&nbsp; 
 - Recoger la cámara del Player con GetChild(0). Lo que hace es recoger del Objeto FirstPersonCharacter (que es el hijo 0) el componente Camera.
-<br>
+&nbsp; 
 - Y también recogemos el componente Slider del Enemigo.
-<br>
+&nbsp; 
 Método Update():
-<br>
+&nbsp; 
 - Rota el Slider a la rotación que tenga la cámara.
-<br>
+&nbsp; 
 Método ActualizarBarraVida (valorActual, valorMaximo):
-<br>
+&nbsp; 
 - Nuevo método que hara el cálculo para que se refleje en la barra la vida que tenga el Enemigo.
-<br>
+&nbsp; 
 - Se inicializa el slider.value a valorActual/ValorMaximo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-77.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-78.png" width="80%" alt=""></p>
-
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-77.png" width="80%" alt=""></p>
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-78.png" width="80%" alt=""></p>
+&nbsp; 
 
 <h3>Script Enemigo.cs</h3>
 <p class="texto">
 Nos faltaria hacer que el Enemigo cuando le quiten las vidas llamemos al Método ActualizarBarraVida.
-<br>
+&nbsp; 
 Variables:
-<br>
+&nbsp; 
 - BarraVida barraVida. Este es el Script que creamos anteriormente y asi podremos recoger el método.
-<br>
+&nbsp; 
 Método Awake():
-<br>
+&nbsp; 
 - Recoger el componente BarraVida y lo busca en cualquier hijo del Enemigo con GetComponentInChildren.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-79.png" width="80%" alt=""></p>
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-79.png" width="80%" alt=""></p>
+&nbsp; 
 
 <p class="texto">
 Método RecibirDanyo():
-<br>	
+&nbsp; 
 - Actualizar la Barra de Vida pasandole por parámetro la vidaEnemigo y maxVidaEnemigo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-80.png" width="80%" alt=""></p>
-
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-80.png" width="80%" alt=""></p>
+&nbsp; 
 
 <p class="texto">
 Método Morir():
 <br>	
-- Cuando no tengamos más vidas llamamos a un nuevo Método Morir(). De momento solo destruimos al Enemigo. Más adelante tendremos que poner particulas, sonido...
+- Cuando no tengamos más vidas llamamos a un nuevo Método Morir(). De momento solo destruimos al Enemigo. Mñas adelante tendremos que poner particulas, sonido...
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-81.png" width="80%" alt=""></p>
+&nbsp; 
+<p class="img_centrada"><img class="aligncenter" src="https://funtechacademy.github.io/unity/img/tema8/8-81.png" width="80%" alt=""></p>
+&nbsp; 
