@@ -26,70 +26,40 @@
 <p class="texto">
 Haremos un generador de Enemigos Tontos y Listos para que aparezcan un número máximo de Enemigos en el juego cada cierto tiempo.
 <br>
-Crear un GO vacío en Hierarchy que llamaremos GeneradorETontos. Y lo posicionamos donde más nos convenga.
-</p> 
-
-<p class="img_centrada"><img src="img/tema8/8-84.png" width="80%" alt=""></p>
-
-<p class="texto">
-Necesitamos un Script que llamaremos GeneradorEnemigos.cs que nos valdrá tanto para los Tontos como para los Listos. Lo guardamos dentro de _GameAssets/Scripts/Enemigos.
-<br>
-Y se lo asignamos al GO GeneradorETontos.
+Crear un GO vacío GeneradorETontos y un Script GeneradorEnemigos.cs que nos valdrá tanto para Enemigos Tontos y Listos.
 </p> 
 <p class="img_centrada"><img src="img/tema8/8-85.png" width="80%" alt=""></p>
 
 <h3>Script GeneradorEnemigos.cs</h3>
 <p class="texto">
-Tenemos que pasar el prefab del ETonto, cada cuanto tiempo van saliendo los enemigos y el nº maximo de enemigos
+Tenemos que pasar por parámetro:
 <br>
-Variables:
+- Prefab del ETonto.
 <br>
-- [SerializeField] GameObject prefabEnemigo. Lo arrastraremos en el Editor de Unity.
+- Cada cuanto tiempo van saliendo los enemigos.
 <br>
-- [SerializeField] int ratioGeneracionEnemigo. Lo podemos modificar en el Editor para ir probando.
+- Nº maximo de enemigos.
 <br>
-- [SerializeField] int numEnemigosMaximo. Es el número maximo de enemigo que tendrá el juego. Y también lo podemos modificar en el Editor.
+- Y el tiempo que pasa hasta que empieza a crearse el primer enemigo.
 <br>
-- [SerializeField] int tiempoEmpiezar. Hasta que no pase este tiempo no empezara a crearse los enemigo. Lo podemos modificar en el Editor.
-<br>
-- int numEnemigos. Para que no nos pasemos del número máximo de enemigos.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-86.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-87.png" width="80%" alt=""></p>
-
-<p class="texto">
-Método Start():
-<br>
-- Hacemos un InvokeRepeating para llamar al Método GenerateEnemigo:
-<br>
-&emsp;- Empieza a los 5 segundos.
-<br>
-&emsp;- Y cada 5 segundos se genera un nuevo enemigo.
+Nada más empezar tenemos que llamar al Método GenerateEnemigo() para que genere los enemigos.
 <br>
 Método GenerateEnemigo():
 <br>
-- Hacemos un Instantiate para crear el enemigo. Parámetros:
+- Instantiate para crear el enemigo.
 <br>
-&emsp;- prefabEnemigo es el prefab del ETonto.
-<br>
-&emsp;- transform.position es la posicion del GeneradorETontos.
-<br>
-&emsp;- Quaternion.identity el objeto está perfectamente alineado con los ejes del mundo o del eje padre. 
-<br>
-- Sumamos 1 al contador de enemigos.
-<br>
-- Y si es igual a numEnemigosMaximo cancelamos el Invoke.
+- Los enemigos no podrán sobrepasar al nº maximo de enemigos que hemos establecido.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-88.png" width="80%" alt=""></p>
 <p class="img_centrada"><img src="img/tema8/8-89.png" width="80%" alt=""></p>
 
 
+
+<p class="nota">
+	Pista InvokeRepeating.,
+</p>
+
 <p class="texto">
 Habría que hacer lo mismo para el EListo.
-<br>
-- Crear un GO vacio GeneradorEListos.
-<br>
-- Incluirle el Script GeneradorEnemigos y pasarle los parámetros.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-90.png" width="80%" alt=""></p>
+
 <p class="img_centrada"><img src="img/tema8/8-91.png" width="80%" alt=""></p>
