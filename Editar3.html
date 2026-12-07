@@ -22,44 +22,85 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Generador Enemigos Tontos/Listos</h2>
+<h2>Enemigo Estático</h2>
 <p class="texto">
-Haremos un generador de Enemigos Tontos y Listos para que aparezcan un número máximo de Enemigos en el juego cada cierto tiempo.
-<br>
-Crear un GO vacío GeneradorETontos y un Script GeneradorEnemigos.cs que nos valdrá tanto para Enemigos Tontos y Listos.
+Abrir el Prefab de EEstatico. Tenemos que hacer un GO vacío "Generador" para que la bala salga en el centro del cañon.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-85.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-92.png" width="80%" alt=""></p>
 
-<h3>Script GeneradorEnemigos.cs</h3>
+
 <p class="texto">
-Tenemos que pasar por parámetro:
-<br>
-- Prefab del ETonto.
-<br>
-- Cada cuanto tiempo van saliendo los enemigos.
-<br>
-- Nº maximo de enemigos.
-<br>
-- Y el tiempo que pasa hasta que empieza a crearse el primer enemigo.
-<br>
-Nada más empezar tenemos que llamar al Método GenerateEnemigo() para que genere los enemigos.
-<br>
-Método GenerateEnemigo():
-<br>
-- Instantiate para crear el enemigo.
-<br>
-- Los enemigos no podrán sobrepasar al nº maximo de enemigos que hemos establecido.
+Crear el Slider para las vidas al igual que hicimos con el ETonto y EListo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-89.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-93.png" width="80%" alt=""></p>
 
 
+<p class="texto">
+Asignar el Script BarraVida.cs al Objeto BarraVida y arrastrarle el Prefab del Player.
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-94.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-95.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-96.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-97.png" width="80%" alt=""></p>
+
+
+<p class="texto">
+Tenemos que crear un Script EnemigoEstatico.cs (Scripts/Enemigos) que herede de Enemigo.cs y asignarselo al Prefab EEstatico.
+<br>
+Las variables que aparecen en el Editor de Unity están en el padre Enemigo.cs. Habrá que rellenarlas.
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-98.png" width="80%" alt=""></p>
+
+
+<p class="texto">
+El EEstatico siempre nos apuntará mientras que el Player este vivo. Pero solo dispara cada cierto tiempo cuando estemos a una distancia que definimos en el Editor (distanciaDeteccion).
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-99.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-100.png" width="80%" alt=""></p>
+
+<p class="texto">
+Acordarse de poner el Tag de EnemigoEstatico.
+</p> 
+
+<p class="img_centrada"><img src="img/tema8/8-101.png" width="80%" alt=""></p>
+
+
+<h3>Disparo EEstatico</h3>
+<p class="texto">
+El EEstatico dispara cada cierto tiempo cuando el Player esta a una cierta distancia.
+<br>
+Variables:
+<br>
+- [SerializeField] Transform puntoGeneracion hay que arrastrarla en el Editor.
+<br>
+- [SerializeField] GameObject prefabBala hay que arrastrarla en el Editor.
+<br>
+- [SerializeField] int potenciaDisparo. La ponemos que se pueda modificar en el Editor para hacer pruebas en tiempo de ejecución.
+<br>
+- float tiempoEntreDisparos le ponemos un valor.
+<br>
+- float tiempoAtaque
+<br>
+Crear un nuevo Método IntentoAtaque() que llamamos cuando estamos dentro de esa distanciaDeteccion.
+<br>
+- Sumamos al tiempoAtaque el Time.DeltaTime.
+<br>
+- Y si sobrepasamos ese tiempoEntreDisparos lo inicilizamos de nuevo y llamamos a un Método Disparar().
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-102.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-103.png" width="80%" alt=""></p>
+
+
+<p class="texto">
+Método Disparar():
+<br>
+- Hacemos un Instantiate para crear la munición en la Generación del cañon
+<br>
+- Recogemos su RigidBody y hacemos un AddForce hacia delante * potenciaDisparo.
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-104.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-105.png" width="80%" alt=""></p>
 
 <p class="nota">
-	Pista InvokeRepeating.,
-</p>
-
-<p class="texto">
-Habría que hacer lo mismo para el EListo.
+Pendiente hacer en el Player el Método RecibirDanyo() para que cuando le de la munición le haga el daño que tengamos asignado en el prefab del proyectil.
 </p> 
-
-<p class="img_centrada"><img src="img/tema8/8-91.png" width="80%" alt=""></p>
