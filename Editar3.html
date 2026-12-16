@@ -24,86 +24,47 @@
 
 <h2>Quitar Vidas E.Estático con las Municiones</h2>
 <p class="texto">
-<h3>Script Proyectil.cs</h3>
-Tenemos que modificar el OnCollisionEnter() de EnemigoMovil.cs para que funcione con el EEstatico. 
+Si nos damos cuenta el Slider del EEstatico cuando empieza el juego se queda en rojo. Tenemos que dejarlo en Verde. Para ello tenemos que modificar los siguientes Scripts:
 <br>
-No desaparecera cuando se quede sin Vidas. Se tendrá que hacer partículas o animaciones para que se vea que el EEstatico está destruido. 
+- Enemigo.cs
+<br>
+- EnemigoEstatico.cs.
+<br>
+Al tener herencias lo primero que se ejecuta es siempre el Método (en este caso) del EnemigoEstatico.cs.
+<br>
+Como hemos inicializado la variable de maxVidaEnemigo en el Start() del EnemigoEstatico.cs tenemos también que llamar desde el Start() del padre (Enemigo.cs) a la BarraVida para que lo actualice.
+<br>
+En el padre Enemigo.cs en su Método Start() poner el Método protected y virtual. Y hacemos que la BarraVida se actualice.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-92.png" width="80%" alt=""></p>
-
+<p class="img_centrada"><img src="img/tema8/8-106.png" width="80%" alt=""></p>
 
 <p class="texto">
-Crear el Slider para las vidas al igual que hicimos con el ETonto y EListo.
+En EnemigoEstatico.cs en su Método Start() tenemos inicializada la variable maxVidaEnemigo y luego haremos una llamada al Start del Enemigo.cs poniendo base.Start(). Para que funcione tenemos que poner el Método protected y override.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-93.png" width="80%" alt=""></p>
-
-
-<p class="texto">
-Asignar el Script BarraVida.cs al Objeto BarraVida y arrastrarle el Prefab del Player.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-94.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-95.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-96.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-97.png" width="80%" alt=""></p>
-
-
-<p class="texto">
-Tenemos que crear un Script EnemigoEstatico.cs (Scripts/Enemigos) que herede de Enemigo.cs y asignarselo al Prefab EEstatico.
-<br>
-Las variables que aparecen en el Editor de Unity están en el padre Enemigo.cs. Habrá que rellenarlas.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-98.png" width="80%" alt=""></p>
-
-
-<p class="texto">
-El EEstatico siempre nos apuntará mientras que el Player este vivo. Pero solo dispara cada cierto tiempo cuando estemos a una distancia que definimos en el Editor (distanciaDeteccion).
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-99.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-100.png" width="80%" alt=""></p>
-
-<p class="texto">
-Acordarse de poner el Tag de EnemigoEstatico.
-</p> 
-
-<p class="img_centrada"><img src="img/tema8/8-101.png" width="80%" alt=""></p>
-
-
-<h3>Disparo EEstatico</h3>
-<p class="texto">
-El EEstatico dispara cada cierto tiempo cuando el Player esta a una cierta distancia.
-<br>
-Variables:
-<br>
-- [SerializeField] Transform puntoGeneracion hay que arrastrarla en el Editor.
-<br>
-- [SerializeField] GameObject prefabBala hay que arrastrarla en el Editor.
-<br>
-- [SerializeField] int potenciaDisparo. La ponemos que se pueda modificar en el Editor para hacer pruebas en tiempo de ejecución.
-<br>
-- float tiempoEntreDisparos le ponemos un valor.
-<br>
-- float tiempoAtaque
-<br>
-Crear un nuevo Método IntentoAtaque() que llamamos cuando estamos dentro de esa distanciaDeteccion.
-<br>
-- Sumamos al tiempoAtaque el Time.DeltaTime.
-<br>
-- Y si sobrepasamos ese tiempoEntreDisparos lo inicilizamos de nuevo y llamamos a un Método Disparar().
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-102.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-103.png" width="80%" alt=""></p>
-
-
-<p class="texto">
-Método Disparar():
-<br>
-- Hacemos un Instantiate para crear la munición en la Generación del cañon
-<br>
-- Recogemos su RigidBody y hacemos un AddForce hacia delante * potenciaDisparo.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-104.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-105.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-107.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-108.png" width="80%" alt=""></p>
 
 <p class="nota">
-Pendiente hacer en el Player el Método RecibirDanyo() para que cuando le de la munición le haga el daño que tengamos asignado en el prefab del proyecti.
+Esto mismo habria que hacerlo en EnemigoListo.cs y EnemigoMovil.cs.
 </p> 
+
+<h3>Script Proyectil.cs</h3>
+<p class="texto">
+Si impacta el proyectil con el EEstatico y tiene vidas recibira un daño pasandole el tag y el daño que te hace ese proyectil.	
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-109.png" width="80%" alt=""></p>	
+	
+	
+	
+<p class="nota">
+Pendiente hacer que el EEstatico tenga una animación de destrucción, particulas......
+</p> 
+
+
+<h3>Script Enemigo.cs</h3>
+<p class="texto">
+El EEstatico no puede destruirse. Asi que modificaremos el Script para que solo lo haga cuando toque al resto de Enemigos.
+<br>
+Preguntaremos por el tipoEnemigo que pasamos su tag por parámetro.	
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-110.png" width="80%" alt=""></p>	
