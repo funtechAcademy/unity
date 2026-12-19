@@ -22,49 +22,89 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Quitar Vidas E.Estático con las Municiones</h2>
+<h2>Daño Proyectil EEstatico Al Player</h2>
 <p class="texto">
-Si nos damos cuenta el Slider del EEstatico cuando empieza el juego se queda en rojo. Tenemos que dejarlo en Verde. Para ello tenemos que modificar los siguientes Scripts:
+Cuando el Proyectil del Enemigo Estático da al Player se le quitara a su vida el daño que produzca el proyectil.
 <br>
-- Enemigo.cs
-<br>
-- EnemigoEstatico.cs.
-<br>
-Al tener herencias lo primero que se ejecuta es siempre el Método (en este caso) del EnemigoEstatico.cs.
-<br>
-Como hemos inicializado la variable de maxVidaEnemigo en el Start() del EnemigoEstatico.cs tenemos también que llamar desde el Start() del padre (Enemigo.cs) a la BarraVida para que lo actualice.
-<br>
-En el padre Enemigo.cs en su Método Start() poner el Método protected y virtual. Y hacemos que la BarraVida se actualice.
+Necesitariamos crear un nuevo Método RecibirDanyo en Player.cs pasandole el valor del daño del proyectil.	
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-106.png" width="80%" alt=""></p>
+<h3>Script Player.cs</h3>
+<p class="texto">
+<strong>Quitar Vida</strong>
+<br>
+Método RecibirDanyo(int danyo).
+<br>
+- Restamos el danyo de la munición a la vidaActual.
+<br>
+- Mostramos la Sangre que tenemos en el Canvas mediante una Coroutine("MostrarSangre").
+<br>
+- Y si la Vida es menor o igual a 0 tendremos que hacer otro Método Morir() para que se termine el juego.
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-111.png" width="80%" alt=""></p>
 
 <p class="texto">
-En EnemigoEstatico.cs en su Método Start() tenemos inicializada la variable maxVidaEnemigo y luego haremos una llamada al Start del Enemigo.cs poniendo base.Start(). Para que funcione tenemos que poner el Método protected y override.
+La Sangre del Canvas tiene el color de la Image del Canal Alpha transparente. Lo que haremos es que poco a poco vaya apareciendo y posteriormente haremos lo contrario para que se vuelva transparente de nuevo.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-107.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-108.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-112.png" width="80%" alt=""></p>
 
-<p class="nota">
-Esto mismo habria que hacerlo en EnemigoListo.cs y EnemigoMovil.cs.
-</p> 
 
-<h3>Script Proyectil.cs</h3>
 <p class="texto">
-Si impacta el proyectil con el EEstatico y tiene vidas recibira un daño pasandole el tag y el daño que te hace ese proyectil.	
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-109.png" width="80%" alt=""></p>	
-	
-	
-	
-<p class="nota">
-Pendiente hacer que el EEstatico tenga una animación de destrucción, particulas......
-</p> 
-
-
-<h3>Script Enemigo.cs</h3>
-<p class="texto">
-El EEstatico no puede destruirse. Asi que modificaremos el Script para que solo lo haga cuando toque al resto de Enemigos.
+<strong>Mostrar Sangre</strong>
 <br>
-Preguntaremos por el tipoEnemigo que pasamos su tag por parámetro.	
+Variables:
+<br>
+- Image sangre que pasaremos la Sangre del Canvas por parámetro.
+<br>
+- float red, green, blue, alpha para recoger sus valores iniciales.
+<br>
+Método Start().
+<br>
+- Recoger los valores iniciales del color de la sangre.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-110.png" width="80%" alt=""></p>	
+<p class="img_centrada"><img src="img/tema8/8-113.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-114.png" width="80%" alt=""></p>
+
+<p class="texto">
+IEnumerator MostrarSangre().
+<br>
+- Bucle For
+<br>
+&emsp;-	Mostramos la sangre poco a poco aumentado su valor en la variable alpha.
+<br>
+&emsp;- Llamar a un nuevo Método CambiarColorSangre().
+<br>
+&emsp;- Y esperar un poco para que se vea la sangre como aparece poco a poco,
+<br>
+- Bucle For y hacemos lo contrario restando la variable alpha.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-115.png" width="80%" alt=""></p>
+
+<p class="texto">
+Método CambiarColorSangre().
+<br>
+- Variable de tipo Color c y añadimos el color Aplha que vamos modificando con el resto de colores que recogimos al iniciar el juego.
+<br>
+- y ponemos a la sangre el color que resultante.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-116.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-117.png" width="80%" alt=""></p>
+
+<p class="texto">
+<strong>Método Morir()</strong>
+<br>
+- Modificamos su variable estaVivo a false.
+<br>
+- Y llamamos a un nuevo Método Destruir pero con un tiempo para que podamos ver la sangre.
+<br>
+<strong>Método Destruir()</strong>
+<br>
+- Destruir el Player.
+<br>
+- Y llamar a la Escena 0 que será la portada cuando la tengamos hecha.
+</p>	
+<p class="img_centrada"><img src="img/tema8/8-118.png" width="80%" alt=""></p>
+
+<p class="texto">
+Hay que quitar en RecibirDanyo lo que tenemos comentado del Método Morir().
+</p>	
+<p class="img_centrada"><img src="img/tema8/8-119.png" width="80%" alt=""></p>
