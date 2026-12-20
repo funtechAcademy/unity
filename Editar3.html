@@ -22,89 +22,72 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Daño Proyectil EEstatico Al Player</h2>
+<h2>Cambiar el daño del Player al Enemigo</h2>
 <p class="texto">
-Cuando el Proyectil del Enemigo Estático da al Player se le quitara a su vida el daño que produzca el proyectil.
-<br>
-Necesitariamos crear un nuevo Método RecibirDanyo en Player.cs pasandole el valor del daño del proyectil.	
+Ahora mismo cuando el Player toca a los Enemigos Móviles les quita vidas. Lo vamos a cambiar. Los Enemigos Móviles solo se destruyen cuando dispara el Player munición sobre ellos.
 </p> 
-<h3>Script Player.cs</h3>
-<p class="texto">
-<strong>Quitar Vida</strong>
-<br>
-Método RecibirDanyo(int danyo).
-<br>
-- Restamos el danyo de la munición a la vidaActual.
-<br>
-- Mostramos la Sangre que tenemos en el Canvas mediante una Coroutine("MostrarSangre").
-<br>
-- Y si la Vida es menor o igual a 0 tendremos que hacer otro Método Morir() para que se termine el juego.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-111.png" width="80%" alt=""></p>
 
+<h2>Script Enemigo.cs</h2>
 <p class="texto">
-La Sangre del Canvas tiene el color de la Image del Canal Alpha transparente. Lo que haremos es que poco a poco vaya apareciendo y posteriormente haremos lo contrario para que se vuelva transparente de nuevo.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-112.png" width="80%" alt=""></p>
+Ya no usaremos la variable danyoAlEnemigo y la comentamos por si la puediesemos necesitar de nuevo.
+<br>
+Nueva Variable danyoAlPlayer y será SerializeField para que lo podamos modificar en el Editor y protected para que lo podamos usar en los Scripts de los hijos.
+</p> 	
+<p class="img_centrada"><img src="img/tema8/8-120.png" width="80%" alt=""></p>
 
 
 <p class="texto">
-<strong>Mostrar Sangre</strong>
-<br>
-Variables:
-<br>
-- Image sangre que pasaremos la Sangre del Canvas por parámetro.
-<br>
-- float red, green, blue, alpha para recoger sus valores iniciales.
-<br>
-Método Start().
-<br>
-- Recoger los valores iniciales del color de la sangre.
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-113.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-114.png" width="80%" alt=""></p>
+Añadir en el prefab de EListo y ETonto el daño que le hace cada uno al Player.
+</p> 	
+<p class="img_centrada"><img src="img/tema8/8-121.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-122.png" width="80%" alt=""></p>
 
+
+<h2>Script EnemigoMovil.cs</h2>
 <p class="texto">
-IEnumerator MostrarSangre().
+<strong>Método OnCollisionEnter()</strong>
 <br>
-- Bucle For
+- Quitar la llamada de RecibirDanyo al Enemigo.
 <br>
-&emsp;-	Mostramos la sangre poco a poco aumentado su valor en la variable alpha.
-<br>
-&emsp;- Llamar a un nuevo Método CambiarColorSangre().
-<br>
-&emsp;- Y esperar un poco para que se vea la sangre como aparece poco a poco,
-<br>
-- Bucle For y hacemos lo contrario restando la variable alpha.
+- Añadir la llamada de RecibirDanyo del Player.
 </p>
-<p class="img_centrada"><img src="img/tema8/8-115.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-123.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-124.png" width="80%" alt=""></p>
 
-<p class="texto">
-Método CambiarColorSangre().
-<br>
-- Variable de tipo Color c y añadimos el color Aplha que vamos modificando con el resto de colores que recogimos al iniciar el juego.
-<br>
-- y ponemos a la sangre el color que resultante.
+
+<p class="nota">
+Comprobar que le quita vidas a los Enemigos Móviles cuando el Player dispara sobre ellos. Si no es asi que lo intente solucionar los alumnos. 
 </p>
-<p class="img_centrada"><img src="img/tema8/8-116.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-117.png" width="80%" alt=""></p>
+
+<h2>Script Proyectil.cs</h2>
+<p class="texto">
+Cuando antes no teniamos clones cuando el proyectil tocaba a un Enemigo Móvil funcionaba perfectamente y mirabamos su nombre.
+Al tener clones no nos vale, tendremos que hacerlo comprobando su tag como hicimos con el EEstatico.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-125.png" width="80%" alt=""></p>
+
+
+<h2>Como Actualizar el Canvas de Enemigos en la pantalla</h2>
+<p class="texto">
+<br>
+<strong>Script Enemigo.cs</strong>
+<br>
+Nos faltaria actualizar el Canvas del Juego con el número de Enemigos que tengo actualmente. 
+<br>
+Crear	variable numEnemigos public y static para poder acceder desde cualquier Script.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-126.png" width="80%" alt=""></p>
+
 
 <p class="texto">
-<strong>Método Morir()</strong>
+<strong>Script Player.cs</strong>
+Método Update()
 <br>
-- Modificamos su variable estaVivo a false.
-<br>
-- Y llamamos a un nuevo Método Destruir pero con un tiempo para que podamos ver la sangre.
-<br>
-<strong>Método Destruir()</strong>
-<br>
-- Destruir el Player.
-<br>
-- Y llamar a la Escena 0 que será la portada cuando la tengamos hecha.
-</p>	
-<p class="img_centrada"><img src="img/tema8/8-118.png" width="80%" alt=""></p>
+- Como pasamos por parámetro el número de Enemigos. Asi que lo estaremos actualizando continuamente.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-127.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-128.png" width="80%" alt=""></p>
 
-<p class="texto">
-Hay que quitar en RecibirDanyo lo que tenemos comentado del Método Morir().
-</p>	
-<p class="img_centrada"><img src="img/tema8/8-119.png" width="80%" alt=""></p>
+<p class="nota">
+Támbien contabiliza el Enemigo Estático.
+</p>
