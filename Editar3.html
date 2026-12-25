@@ -22,72 +22,47 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Cambiar el daño del Player al Enemigo</h2>
+<h2>Enemigo Boss</h2>
 <p class="texto">
-Ahora mismo cuando el Player toca a los Enemigos Móviles les quita vidas. Lo vamos a cambiar. Los Enemigos Móviles solo se destruyen cuando dispara el Player munición sobre ellos.
+Tenemos que hacer lo mismo que hicimos con el EListo y ETonto para que nuestro EBoss mire hacia delante. (Tema 11- FPS - Enemigo Listo).	
+<br>
+- El Prefab EnemigoBoss tenemos que poner su Rotation Y a 180.
+<br>
+- Crear un GO vacio EBoss y metemos el prefab EnemigoBoss y añadir todo lo que tenga el EnemigoBoss al EBoss.
+<br>
+- Y le hacemos Prefab. 
 </p> 
+<p class="img_centrada"><img src="img/tema8/8-129.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-130.png" width="80%" alt=""></p>
 
-<h2>Script Enemigo.cs</h2>
+
 <p class="texto">
-Ya no usaremos la variable danyoAlEnemigo y la comentamos por si la puediesemos necesitar de nuevo.
+Hay que crear un nuevo Slider para las vidas del EBoss pero lo pondremos en el Canvas de la Escena.
+</p> 
+<p class="img_centrada"><img src="img/tema8/8-131.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-132.png" width="80%" alt=""></p>	
+<p class="img_centrada"><img src="img/tema8/8-133.png" width="80%" alt=""></p>	
+<p class="img_centrada"><img src="img/tema8/8-134.png" width="80%" alt=""></p>	
+	
+<h2>Script Enemigo.cs</h2>	
+<p class="texto">
+Para poder recoger el Slider de la escena tendremos que modificar este Script.
 <br>
-Nueva Variable danyoAlPlayer y será SerializeField para que lo podamos modificar en el Editor y protected para que lo podamos usar en los Scripts de los hijos.
+<strong>Método Awake()</strong>
+<br>
+- Comprobamos el tag. Si es distinto a EnemigoBoss recogemos la barraVida con GetComponentInChildren ya que el Slider esta en el propio prefab (ETonto, EListo y EEstatico).
+<br>
+- Pero si es el EBoss:
+<br>
+&emsp;- Buscar el GameObject Canvas con Find.
+<br>
+&emsp;&emsp;- Y dentro de ese Canvas buscamos un hijo con GetComponentInChildren que se llame BarraVida.
+<br>
+- Y con esa referencia se actualizará cualquier Slider de cualquier enemigo en el Start().
 </p> 	
-<p class="img_centrada"><img src="img/tema8/8-120.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-135.png" width="80%" alt=""></p>
 
 
-<p class="texto">
-Añadir en el prefab de EListo y ETonto el daño que le hace cada uno al Player.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-121.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-122.png" width="80%" alt=""></p>
 
 
-<h2>Script EnemigoMovil.cs</h2>
-<p class="texto">
-<strong>Método OnCollisionEnter()</strong>
-<br>
-- Quitar la llamada de RecibirDanyo al Enemigo.
-<br>
-- Añadir la llamada de RecibirDanyo del Player.
-</p>
-<p class="img_centrada"><img src="img/tema8/8-123.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-124.png" width="80%" alt=""></p>
 
-
-<p class="nota">
-Comprobar que le quita vidas a los Enemigos Móviles cuando el Player dispara sobre ellos. Si no es asi que lo intente solucionar los alumnos. 
-</p>
-
-<h2>Script Proyectil.cs</h2>
-<p class="texto">
-Cuando antes no teniamos clones cuando el proyectil tocaba a un Enemigo Móvil funcionaba perfectamente y mirabamos su nombre.
-Al tener clones no nos vale, tendremos que hacerlo comprobando su tag como hicimos con el EEstatico.
-</p>
-<p class="img_centrada"><img src="img/tema8/8-125.png" width="80%" alt=""></p>
-
-
-<h2>Como Actualizar el Canvas de Número de Enemigos en la escena</h2>
-<p class="texto">
-<br>
-<strong>Script Enemigo.cs</strong>
-<br>
-Nos faltaria actualizar el Canvas del Juego con el número de Enemigos que tengo actualmente. 
-<br>
-Crear	variable numEnemigos public y static para poder acceder desde cualquier Script.
-</p>
-<p class="img_centrada"><img src="img/tema8/8-126.png" width="80%" alt=""></p>
-
-
-<p class="texto">
-<strong>Script Player.cs</strong>
-Método Update()
-<br>
-- Como pasamos por parámetro el número de Enemigos. Asi que lo estaremos actualizando continuamente.
-</p>
-<p class="img_centrada"><img src="img/tema8/8-127.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-128.png" width="80%" alt=""></p>
-
-<p class="nota">
-Támbien contabiliza el Enemigo Estático.
-</p>
