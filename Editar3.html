@@ -23,8 +23,9 @@
 <div id="contenido"> 
 
 <h2>Enemigo Boss</h2>
+
 <p class="texto">
-Tenemos que hacer lo mismo que hicimos con el EListo y ETonto para que nuestro EBoss mire hacia delante. (Tema 11- FPS - Enemigo Listo).	
+Tenemos que hacer lo mismo que hicimos con el EListo y ETonto para que nuestro EBoss mire hacia delante. (Tema 11 - FPS - Enemigo Listo).	
 <br>
 - El Prefab EnemigoBoss tenemos que poner su Rotation Y a 180.
 <br>
@@ -35,16 +36,19 @@ Tenemos que hacer lo mismo que hicimos con el EListo y ETonto para que nuestro E
 <p class="img_centrada"><img src="img/tema8/8-129.png" width="80%" alt=""></p>
 <p class="img_centrada"><img src="img/tema8/8-130.png" width="80%" alt=""></p>
 
-
+<h2>Slider EBoss</h2>	
+<br>
 <p class="texto">
 Hay que crear un nuevo Slider para las vidas del EBoss pero lo pondremos en el Canvas de la Escena.
+<br>
+Tenemos que poner el Tag del Slider "SliderBoss".
 </p> 
 <p class="img_centrada"><img src="img/tema8/8-131.png" width="80%" alt=""></p>
 <p class="img_centrada"><img src="img/tema8/8-132.png" width="80%" alt=""></p>	
 <p class="img_centrada"><img src="img/tema8/8-133.png" width="80%" alt=""></p>	
 <p class="img_centrada"><img src="img/tema8/8-134.png" width="80%" alt=""></p>	
 	
-<h2>Script Enemigo.cs</h2>	
+<h2>Como Recoger el Slider - Script Enemigo.cs</h2>	
 <br>
 <p class="texto">
 Para poder recoger el Slider de la escena tendremos que modificar este Script.
@@ -55,15 +59,15 @@ Para poder recoger el Slider de la escena tendremos que modificar este Script.
 <br>
 - Pero si es el EBoss:
 <br>
-&emsp;- Buscar el GameObject Canvas con Find.
+&emsp;- Tenemos que buscar con Find un objeto cuyo tag sea "SliderBoss".
 <br>
-&emsp;&emsp;- Y dentro de ese Canvas buscamos un hijo con GetComponentInChildren que se llame BarraVida.
+&emsp;- Y si lo ha encontrado recogemos el Script de BarraVida.
 <br>
 - Y con esa referencia se actualizará cualquier Slider de cualquier enemigo en el Start().
 </p> 	
 <p class="img_centrada"><img src="img/tema8/8-135.png" width="80%" alt=""></p>
 
-<h2>Script Proyectil.cs</h2>	
+<h2>Matar al Boss - Script Proyectil.cs</h2>	
 <p class="texto">
 Para que el Player pueda matar al EBoss tenemos que modificar este Script.
 <br>
@@ -72,3 +76,31 @@ Añadir junto al tag EnemigoListo el tag EnemigoBoss ya que los dos Enemigos tie
 <p class="img_centrada"><img src="img/tema8/8-136.png" width="80%" alt=""></p>
 
 
+<p class="nota">
+Comprobar que el proyectil le quite vidas al EBoss y que el EBoss le hace daño cuando toca al Player.
+</p> 	
+
+
+<h2>EBoss toca al Player - Script EnemigoMovil.cs</h2>	
+<p class="texto">
+Cuando el EBoss toca al Player no funciona correctamente. Se queda pegado al Player porque nos faltaría modificar el script.
+<br>
+<strong>Método OnCollisionEnter()</strong>
+<br>
+Añadir el tag del EnemigoBoss cuando hacemos la comprobación si toca al EnemigoListo.
+</p> 	
+<p class="img_centrada"><img src="img/tema8/8-137.png" width="80%" alt=""></p>
+
+<h2>EBoss se inclina hacia el Player - Script EnemigoListo.cs</h2>	
+<p class="texto">
+Si el Enemigo está a distinta altura del Player y a cierta distancia se va a por el Player mediante el LookAt. Pero se inclina ya que el LookAt no mira las restricciones del Contrainst.
+</p> 	
+<p class="img_centrada"><img src="img/tema8/8-138.png" width="80%" alt=""></p>
+
+<p class="texto">
+<strong>Método Update()</strong>
+<br>
+Crear un nuevo Vector3 con la posición la X y Z del Player y la Y del Enemigo y se la ponemos al LookAt().
+</p>
+<p class="img_centrada"><img src="img/tema8/8-139.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-140.png" width="80%" alt=""></p>
