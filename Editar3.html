@@ -22,85 +22,63 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Enemigo Boss</h2>
+<h2>Cuando aparece el Enemigo Boss</h2>
 
 <p class="texto">
-Tenemos que hacer lo mismo que hicimos con el EListo y ETonto para que nuestro EBoss mire hacia delante. (Tema 11 - FPS - Enemigo Listo).	
+El Enemigo Boss y su Slider aparecerán cuando ya no tengamos ningún enemigo en la Escena.
 <br>
-- El Prefab EnemigoBoss tenemos que poner su Rotation Y a 180.
-<br>
-- Crear un GO vacio EBoss y metemos el prefab EnemigoBoss y añadir todo lo que tenga el EnemigoBoss al EBoss.
-<br>
-- Y le hacemos Prefab. 
+Crear un GO vacío en Hierarchy que llamaremos GeneradorEBoss. Aparecerá en un número aleatorio de X y Z.
+<br>	
+Necesitamos un Script que llamaremos GeneradorEnemigoBoss.cs. Lo guardamos dentro de _GameAssets/Scripts/Enemigos.
+<br>	
+Y se lo asignamos al GO GeneradorETontos.	
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-129.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-130.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-141.png" width="80%" alt=""></p>
 
-<h2>Slider EBoss</h2>	
+
+<h2>Script GeneradorEnemigoBoss.cs</h2>	
 <br>
 <p class="texto">
-Hay que crear un nuevo Slider para las vidas del EBoss pero lo pondremos en el Canvas de la Escena.
+<strong>Variables</strong>
 <br>
-Tenemos que poner el Tag del Slider "SliderBoss".
+- [SerializeField] GameObject prefabEnemigoBoss. Lo arrastraremos en el Editor de Unity.
+<br>
+- Transform punto1, punto2, punto3. Tenemos que añadir 3 GO vacíos en la Escena para poder recogerlos en el Awake.
+<br>
+- bool yaSeEjecuto = false. Para que solo se ejecute una vez el Método CrearBoss().)
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-131.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-132.png" width="80%" alt=""></p>	
-<p class="img_centrada"><img src="img/tema8/8-133.png" width="80%" alt=""></p>	
-<p class="img_centrada"><img src="img/tema8/8-134.png" width="80%" alt=""></p>	
+<p class="img_centrada"><img src="img/tema8/8-142.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-143.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-144.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-145.png" width="80%" alt=""></p>
+
 	
-<h2>Como Recoger el Slider - Script Enemigo.cs</h2>	
-<br>
 <p class="texto">
-Para poder recoger el Slider de la escena tendremos que modificar este Script.
-<br>
 <strong>Método Awake()</strong>
 <br>
-- Comprobamos el tag. Si es distinto a EnemigoBoss recogemos la barraVida con GetComponentInChildren ya que el Slider esta en el propio prefab (ETonto, EListo y EEstatico).
-<br>
-- Pero si es el EBoss:
-<br>
-&emsp;- Tenemos que buscar con Find un objeto cuyo tag sea "SliderBoss".
-<br>
-&emsp;- Y si lo ha encontrado recogemos el Script de BarraVida.
-<br>
-- Y con esa referencia se actualizará cualquier Slider de cualquier enemigo en el Start().
+- Recoger el transform de cada PuntoGenBoss.
 </p> 	
-<p class="img_centrada"><img src="img/tema8/8-135.png" width="80%" alt=""></p>
-
-<h2>Matar al Boss - Script Proyectil.cs</h2>	
-<p class="texto">
-Para que el Player pueda matar al EBoss tenemos que modificar este Script.
-<br>
-Añadir junto al tag EnemigoListo el tag EnemigoBoss ya que los dos Enemigos tienen el mismo Script.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-136.png" width="80%" alt=""></p>
-
-
-<p class="nota">
-Comprobar que el proyectil le quite vidas al EBoss y que el EBoss le hace daño cuando toca al Player.
-</p> 	
-
-
-<h2>EBoss toca al Player - Script EnemigoMovil.cs</h2>	
-<p class="texto">
-Cuando el EBoss toca al Player no funciona correctamente. Se queda pegado al Player porque nos faltaría modificar el script.
-<br>
-<strong>Método OnCollisionEnter()</strong>
-<br>
-Añadir el tag del EnemigoBoss cuando hacemos la comprobación si toca al EnemigoListo.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-137.png" width="80%" alt=""></p>
-
-<h2>EBoss se inclina hacia el Player - Script EnemigoListo.cs</h2>	
-<p class="texto">
-Si el Enemigo está a distinta altura del Player y a cierta distancia se va a por el Player mediante el LookAt. Pero se inclina ya que el LookAt no mira las restricciones del Contrainst.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-138.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-146.png" width="80%" alt=""></p>
 
 <p class="texto">
 <strong>Método Update()</strong>
 <br>
-Crear un nuevo Vector3 con la posición la X y Z del Player y la Y del Enemigo y se la ponemos al LookAt().
-</p>
-<p class="img_centrada"><img src="img/tema8/8-139.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-140.png" width="80%" alt=""></p>
+Tenemos que comprobar si la variable static numEnemigos es igual a 0 y si yaSeEjecuto es false.
+<br>
+- Llamar al Método CrearBoss().
+<br>
+- Ponemos a true la variable yaSeEjecuto para que no llame de nuevo a CrearBoss().
+<br>
+<strong>Método CrearBoss()</strong>
+<br>
+Tenemos que comprobar si la variable static numEnemigos es igual a 0 y yaSeEjecute es false (Le ponemos la "!").
+<br>
+- Recoger la x entre el punto1 y punto3 con un Random.Range.
+<br>
+- Recoger la z entre el punto2 y punto3 con un Random.Range.
+<br>
+- Nuevo Vector3 con la posición: x, transform.position.y (es la posicion del GeneradorEBoss), y.
+<br>
+- Y hacer un Instantiate del prefab del EBoss en el Vector que creamos anteriormente y Quaternion.Indentity para que quede alineado con los ejes del mundo.
+</p> 	
+<p class="img_centrada"><img src="img/tema8/8-147.png" width="80%" alt=""></p>
