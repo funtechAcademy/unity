@@ -22,18 +22,16 @@
 <!-- FIN_LOADER -->
 <div id="contenido"> 
 
-<h2>Cuando aparece el Enemigo Boss</h2>
+<h2>Cuando aparece el Slider Boss</h2>
 
 <p class="texto">
-El Enemigo Boss y su Slider aparecerán cuando ya no tengamos ningún enemigo en la Escena.
+El Slider aparecerá cuando ya no tengamos ningún enemigo en la Escena al igual que el EBoss.
 <br>
-Crear un GO vacío en Hierarchy que llamaremos GeneradorEBoss. Aparecerá en un número aleatorio de X y Z.
+Todos los Objetos del Canvas antes de ejecutar el juego están visibles.
 <br>	
-Necesitamos un Script que llamaremos GeneradorEnemigoBoss.cs. Lo guardamos dentro de _GameAssets/Scripts/Enemigos.
-<br>	
-Y se lo asignamos al GO GeneradorEBoss.	
+Lo que haremos es que cuando ejecutemos la BarraVidaBoss tiene que estar escondida.
 </p> 
-<p class="img_centrada"><img src="img/tema8/8-141.png" width="80%" alt=""></p>
+<p class="img_centrada"><img src="img/tema8/8-148.png" width="80%" alt=""></p>
 
 
 <h2>Script GeneradorEnemigoBoss.cs</h2>	
@@ -41,44 +39,28 @@ Y se lo asignamos al GO GeneradorEBoss.
 <p class="texto">
 <strong>Variables</strong>
 <br>
-- [SerializeField] GameObject prefabEnemigoBoss. Lo arrastraremos en el Editor de Unity.
+- Añadimos una variable GameObject objSliderBoss donde recogeremos la BarrarVidaBoss.
 <br>
-- Transform punto1, punto2, punto3. Tenemos que añadir 3 GO vacíos en la Escena para poder recogerlos en el Awake().
+<strong>Método Start()</strong>
 <br>
-- bool yaSeEjecuto = false. Para que solo se ejecute una vez el Método CrearBoss().
-</p> 
-<p class="img_centrada"><img src="img/tema8/8-142.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-143.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-144.png" width="80%" alt=""></p>
-<p class="img_centrada"><img src="img/tema8/8-145.png" width="80%" alt=""></p>
+- Recoger en la variable objSliderBoss el Objeto que tenga un tag "SliderBoss".
+<br>
+- Utilizar el Método FindWithTag.
+<br>	
+- Y si lo ha encontrado lo desactiva.
+<br>
+- Utilizamos la variable yaSeEjecuto que se pondrá a true en el Update() para que no vuelva a generar otro EBoss.
+</p>
+<p class="img_centrada"><img src="img/tema8/8-149.png" width="80%" alt=""></p>
 
 	
-<p class="texto">
-<strong>Método Awake()</strong>
+<h2>Script Enemigo.cs</h2>	
 <br>
-- Recoger el transform de cada PuntoGenBoss.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-146.png" width="80%" alt=""></p>
+<p class="texto">
+<strong>Recordario</strong>
+<br>
+En este Script recogimos la referencia de la BarraVida en el Awake() (que es el primer script que se ejecuta y después el Start()) para poder tener su referencia para poder actualizar su slider.
+<br>
+Por eso escondemos en el Start() de GeneradorEnemigoBoss el Slider
 
-<p class="texto">
-<strong>Método Update()</strong>
-<br>
-Tenemos que comprobar si la variable static numEnemigos es igual a 0 y si yaSeEjecuto es false.
-<br>
-- Llamar al Método CrearBoss().
-<br>
-- Ponemos a true la variable yaSeEjecuto para que no llame de nuevo a CrearBoss().
-<br>
-<strong>Método CrearBoss()</strong>
-<br>
-Tenemos que comprobar si la variable static numEnemigos es igual a 0 y yaSeEjecute es false (Le ponemos la "!").
-<br>
-- Recoger la x entre el punto1 y punto3 con un Random.Range.
-<br>
-- Recoger la z entre el punto2 y punto3 con un Random.Range.
-<br>
-- Nuevo Vector3 con la posición: x, transform.position.y (es la posicion del GeneradorEBoss), y.
-<br>
-- Y hacer un Instantiate del prefab del EBoss en el Vector que creamos anteriormente y Quaternion.Indentity para que quede alineado con los ejes del mundo.
-</p> 	
-<p class="img_centrada"><img src="img/tema8/8-147.png" width="80%" alt=""></p>
+</p>
